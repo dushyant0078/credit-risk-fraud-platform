@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+data/raw/*
+data/processed/*
+data/external/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+mlruns/*
+!mlruns/.gitkeep
+mlartifacts/
+*.db
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+.ipynb_checkpoints/
+.DS_Store
+*.log
+
+# CatBoost writes its own training-log directory wherever it runs
+catboost_info/
+
+# Hydra writes a timestamped run-config snapshot here on every invocation
+outputs/
+multirun/

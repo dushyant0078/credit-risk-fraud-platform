@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: credit-risk-fraud-api
+    env: docker
+    dockerfilePath: ./docker/Dockerfile.api
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: MLFLOW_TRACKING_URI
+        sync: false # set to your MLflow server URL, or sqlite:///mlflow.db for a
+                    # single-instance deployment with no separate tracking server
+
+  - type: web
+    name: credit-risk-fraud-dashboard
+    env: docker
+    dockerfilePath: ./docker/Dockerfile.dashboard
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: API_BASE_URL
+        fromService:
+          name: credit-risk-fraud-api
+          type: web
+          property: hostport
+
+databases:
+  - name: credit-risk-fraud-db
+    plan: starter
+    databaseName: credit_risk_fraud
+    user: credit_risk_fraud

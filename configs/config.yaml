@@ -1,0 +1,20 @@
+defaults:
+  - data: fraud
+  - model: lightgbm
+  - _self_
+
+project_name: credit-risk-fraud-platform
+seed: 42
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  models_dir: models
+
+mlflow:
+  tracking_uri: http://localhost:5000
+  experiment_name: ${project_name}
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(name)s | %(levelname)s | %(message)s"

@@ -1,0 +1,10 @@
+name: ieee_cis_fraud
+target: isFraud
+id_column: TransactionID
+time_column: TransactionDT
+raw_files:
+  transaction: data/raw/train_transaction.csv
+  identity: data/raw/train_identity.csv
+test_size: 0.2
+cv_folds: 5
+cv_strategy: time_series_split

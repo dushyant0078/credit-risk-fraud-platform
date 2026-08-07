@@ -1,0 +1,45 @@
+stages:
+  download_data:
+    cmd: bash scripts/download_data.sh
+    outs:
+      - data/raw
+
+  train_fraud:
+    cmd: python scripts/train_models.py --dataset fraud --output-dir reports
+    deps:
+      - data/raw
+      - src/preprocessing
+      - src/feature_engineering
+      - src/models
+    outs:
+      - reports/fraud_model_comparison.csv
+
+  train_credit:
+    cmd: python scripts/train_models.py --dataset credit --output-dir reports
+    deps:
+      - data/raw
+      - src/preprocessing
+      - src/feature_engineering
+      - src/models
+    outs:
+      - reports/credit_model_comparison.csv
+
+  evaluate_fraud:
+    cmd: python scripts/run_evaluation.py --dataset fraud --output-dir reports
+    deps:
+      - data/raw
+      - src/evaluation
+      - reports/fraud_model_comparison.csv
+    outs:
+      - reports/fraud_full_metrics.csv
+      - reports/fraud_evaluation_report.html
+
+  evaluate_credit:
+    cmd: python scripts/run_evaluation.py --dataset credit --output-dir reports
+    deps:
+      - data/raw
+      - src/evaluation
+      - reports/credit_model_comparison.csv
+    outs:
+      - reports/credit_full_metrics.csv
+      - reports/credit_evaluation_report.html

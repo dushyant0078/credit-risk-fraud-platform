@@ -1,0 +1,5 @@
+name: decision_tree
+params:
+  max_depth: 8
+  min_samples_leaf: 20
+  random_state: ${seed}

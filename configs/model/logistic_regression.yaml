@@ -1,0 +1,6 @@
+name: logistic_regression
+params:
+  max_iter: 500
+  C: 1.0
+  class_weight: balanced
+  random_state: ${seed}

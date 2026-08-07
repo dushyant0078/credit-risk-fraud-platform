@@ -1,0 +1,11 @@
+name: neural_network
+params:
+  hidden_layer_sizes: [64, 32]
+  activation: relu
+  max_iter: 1000
+  alpha: 0.01
+  # early_stopping is deliberately off — see src/models/train.py DEFAULT_PARAMS
+  # for why (too few positive examples in the default validation split to
+  # give a stable stopping signal on this dataset's class imbalance).
+  early_stopping: false
+  random_state: ${seed}

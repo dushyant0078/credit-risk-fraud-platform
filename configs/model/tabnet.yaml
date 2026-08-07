@@ -1,0 +1,10 @@
+name: tabnet
+params:
+  n_d: 16
+  n_a: 16
+  n_steps: 4
+  gamma: 1.5
+  seed: ${seed}
+max_epochs: 100
+patience: 15
+batch_size: 256

@@ -1,0 +1,12 @@
+name: xgboost
+params:
+  objective: binary:logistic
+  eval_metric: auc
+  n_estimators: 2000
+  learning_rate: 0.03
+  max_depth: 6
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 5
+  random_state: ${seed}
+early_stopping_rounds: 100
