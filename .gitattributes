@@ -1,0 +1,6 @@
+# Keep GitHub language stats honest: generated reports and notebooks are not source code
+reports/*.html linguist-generated=true
+reports/** linguist-generated=true
+notebooks/** linguist-documentation=true
+mlruns/** linguist-generated=true
+*.ipynb linguist-documentation=true
